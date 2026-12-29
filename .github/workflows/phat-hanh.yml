@@ -1,0 +1,21 @@
+name: Phát hành bộ cài
+on:
+  push:
+    branches: [main]
+    paths: ['phan/**']
+permissions:
+  contents: write
+jobs:
+  phat-hanh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ghép, đối chiếu mã kiểm tra, tạo trang tải
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(tr -cd '0-9.' < phan/PHIEN-BAN.txt); mkdir ra
+          for f in "Truyen-audio-$v-mac.dmg" "Truyen-audio-$v-windows.exe"; do cat phan/"$f".?? > ra/"$f"; done
+          (cd ra && sha256sum -c ../phan/SHA256.txt)
+          gh release create "v$v" ra/* --title "Truyện audio $v" --notes-file phan/GHI-CHU.md --latest

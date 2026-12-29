@@ -1,0 +1,2 @@
+93ab938c72ce26bdd274a33340e6b1fe17a2c1dac400fe42ed1c57b868c68a18  Truyen-audio-1.2.0-mac.dmg
+ee4c19db537c345be4c153c0a5e41b2f150820691b73462f7fdbe7a001043b60  Truyen-audio-1.2.0-windows.exe
